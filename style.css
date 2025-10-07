@@ -1,0 +1,138 @@
+/* style.css – Assignment 4: Media Queries + Custom Theme */
+/* DO NOT use this file for margins/padding — use Bootstrap spacing utilities instead */
+
+/* === Custom Color Palette (Tea House Theme) === */
+:root {
+  --brown: #5D4037;        /* Primary dark brown */
+  --light-brown: #8D6E63;  /* Medium brown */
+  --soft-brown: #efebe9;   /* Light beige background */
+  --cream: #D7CCC8;        /* Cream accent */
+}
+
+/* Bootstrap-compatible background & text colors */
+.bg-brown { background-color: var(--brown) !important; }
+.text-brown { color: var(--light-brown) !important; }
+.bg-soft-brown { background-color: var(--soft-brown) !important; }
+
+/* === Part 1 – Task 1: Responsive Typography === */
+/* Base font sizes (mobile-first) */
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+p, .lead { font-size: 1rem; }
+
+/* Tablet (≥576px) */
+@media (min-width: 576px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.35rem; }
+  p, .lead { font-size: 1.05rem; }
+}
+
+/* Desktop (≥992px) */
+@media (min-width: 992px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.5rem; }
+  p, .lead { font-size: 1.1rem; }
+}
+
+/* === Part 1 – Task 2: CSS-Only Responsive Card Layout === */
+/* Used in index.html — NO BOOTSTRAP ALLOWED HERE */
+.responsive-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 2rem 0;
+}
+
+.responsive-card {
+  background: white;
+  border: 1px solid #d7ccc8;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.responsive-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.responsive-card img {
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto 15px;
+}
+
+/* Tablet: 2 cards per row */
+@media (min-width: 576px) {
+  .responsive-card-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .responsive-card {
+    flex: 1 1 45%;
+    max-width: 300px;
+  }
+}
+
+/* Desktop: 3 cards in a row */
+@media (min-width: 992px) {
+  .responsive-card {
+    flex: 1 1 30%;
+    max-width: 300px;
+  }
+}
+
+/* === Button Styles (for Bootstrap compatibility) === */
+.btn-brown {
+  background-color: var(--brown);
+  color: white;
+  border: none;
+}
+.btn-brown:hover {
+  background-color: #4a342c;
+  color: white;
+}
+
+.btn-outline-brown {
+  color: var(--light-brown);
+  border-color: var(--light-brown);
+}
+.btn-outline-brown:hover {
+  background-color: var(--light-brown);
+  color: white;
+  border-color: var(--light-brown);
+}
+
+/* === Utilities === */
+.circular-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 20px;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.highlighted-text {
+  color: #8B4513;
+  font-weight: bold;
+}
+
+/* === Footer === */
+.site-footer {
+  background-color: var(--brown);
+}
